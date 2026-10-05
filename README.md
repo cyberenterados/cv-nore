@@ -45,8 +45,12 @@ Médica intensivista con más de **18 años de experiencia ininterrumpida** en l
   - Tipografías fluidas con funciones CSS `clamp()`.
   - Tarjetas y grillas adaptativas para visualización óptima en cualquier tamaño de smartphone (desde 320px).
   - Barra flotante inferior de contacto rápido (WhatsApp directo e InfoJobs).
-- **SEO Profesional & Datos Estructurados**:
-  - Open Graph y Twitter Cards completas con previsualización para WhatsApp, LinkedIn y redes.
+- **Web Workers del Navegador & Rendimiento**:
+  - `telemetry-worker.js`: Dedicated Web Worker que desacopla del hilo principal (main thread) los cálculos de simulación fisiológica, ondas EKG y métricas de constantes vitales.
+  - `sw.js`: Service Worker para almacenamiento en caché de activos estáticos, funcionamiento offline y tiempos de carga instantáneos (PWA caching).
+- **SEO Profesional & Open Graph Avanzado**:
+  - Protocolo Open Graph completo (`og:image:width`, `og:image:height`, `og:image:secure_url`, `profile:first_name`, `profile:last_name`, `profile:gender`).
+  - Twitter Cards (`summary_large_image`) y metadatos para aplicaciones web móviles.
   - Marcado semántico Schema.org (`Physician` / `MedicalBusiness`) en JSON-LD para motores de búsqueda.
   - Archivos `sitemap.xml` y `robots.txt` incluidos.
 - **Descarga Directa de Dossier**: Acceso inmediato al currículum oficial en formato PDF.
@@ -59,14 +63,16 @@ Médica intensivista con más de **18 años de experiencia ininterrumpida** en l
 cv-nore/
 ├── 575834.jpeg                                                    # Retrato profesional de la Dra. Norelkis Jaimes
 ├── CV_Norelkis_Jaimes_actualizado_Malaga_UCI_Urgencias_v2-5.pdf  # Documento curricular oficial en PDF
-├── index.html                                                    # Página principal optimizada para GitHub Pages
+├── index.html                                                    # Página principal optimizada para Vercel y GitHub Pages
 ├── medical-emblem.svg                                            # Emblema oficial de la medicina (Vara de Esculapio)
 ├── norelkis-cv.html                                              # Código fuente del perfil interactivo
 ├── README.md                                                     # Documentación del proyecto
 ├── robots.txt                                                    # Configuración de rastreo para motores de búsqueda
-├── script.js                                                     # Motor de canvas biomédico, filtros y animaciones
+├── script.js                                                     # Motor de canvas biomédico, filtros y orquestación
 ├── sitemap.xml                                                   # Mapa del sitio para indexación SEO
-└── styles.css                                                    # Sistema de diseño con variables BEM y responsive
+├── styles.css                                                    # Sistema de diseño con variables BEM y responsive
+├── sw.js                                                         # Service Worker para caché PWA y carga ultra rápida
+└── telemetry-worker.js                                           # Web Worker para telemetría fisiológica en segundo plano
 ```
 
 ---
@@ -76,6 +82,7 @@ cv-nore/
 - **HTML5 Semántico**: `<header>`, `<main>`, `<section>`, `<article>`, `<nav>`, `<footer>`.
 - **CSS3 Moderno**: CSS Custom Properties (variables), Flexbox, CSS Grid, Glassmorphism (`backdrop-filter`), Scroll Snap, Media Queries fluidas.
 - **JavaScript Moderno (ES6+)**: HTML5 Canvas API, High-DPI Retina scaling, `requestAnimationFrame`, `IntersectionObserver`, DOM dinámico.
+- **Web Workers API**: Multi-hilo en el navegador (`Worker` y `ServiceWorker`).
 - **Schema.org & Microdata**: JSON-LD para indexación médica sanitaria.
 
 ---

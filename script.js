@@ -533,4 +533,45 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // ==========================================================================
+  // 10. BROWSER WEB WORKERS SUBSYSTEM (Dedicated Telemetry & Service Worker)
+  // ==========================================================================
+  let telemetryWorker = null;
+
+  try {
+    // Only instantiate dedicated worker if supported and not running under restricted file:/// origin
+    if (typeof window !== "undefined" && window.Worker && location.protocol !== "file:") {
+      telemetryWorker = new Worker("telemetry-worker.js");
+
+      telemetryWorker.onmessage = function (event) {
+        if (event.data && event.data.type === "VITALS_UPDATE") {
+          window._telemetryVitals = event.data.vitals;
+        }
+      };
+
+      // Periodic vital metrics generation request to worker every 4 seconds
+      setInterval(() => {
+        if (telemetryWorker) {
+          telemetryWorker.postMessage({ type: "GENERATE_VITALS" });
+        }
+      }, 4000);
+    }
+  } catch (err) {
+    console.info("Web Worker running in fallback mode:", err);
+  }
+
+  // Register Service Worker for caching and high PageSpeed
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").then(
+        (reg) => {
+          console.info("ServiceWorker registered successfully with scope:", reg.scope);
+        },
+        (err) => {
+          console.info("ServiceWorker registration skipped:", err);
+        }
+      );
+    });
+  }
+
 })();
