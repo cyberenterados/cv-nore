@@ -1,0 +1,5 @@
+# robots.txt - Perfil Profesional Dra. Norelkis Jaimes Farfán
+User-agent: *
+Allow: /
+
+Sitemap: https://cyberenterados.github.io/cv-nore/sitemap.xml
